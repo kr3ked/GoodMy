@@ -1616,7 +1616,7 @@ async function updCheck(manual){
   if(updBusy||location.protocol==='file:')return;updBusy=true;
   try{
     const r=await fetch('index.html',{cache:'no-cache'});if(!r.ok)throw 0;
-    const m=(await r.text()).match(/const APP_VER='2026-11-27.1']+)'/);
+    const m=(await r.text()).match(/const APP_VER='([^']+)'/);
     if(m&&m[1]!==APP_VER){UPD=m[1];if(updSafe())updApply();else updBanner(true)}
     else{UPD=null;updBanner(false);if(manual)toast('У вас последняя версия','GoodHi '+APP_VER)}
   }catch{if(manual)toast('Не удалось проверить','Проверьте интернет и попробуйте ещё раз')}
